@@ -1,0 +1,84 @@
+﻿<div class="officer-page">
+  <div class="officer-card">
+    <div class="officer-header">
+      <div class="header-icon">
+        <span class="material-icons">person_add</span>
+      </div>
+      <div class="header-content">
+        <h2>Add New Officer</h2>
+        <p>Create an officer account and assign a department.</p>
+      </div>
+    </div>
+    <div class="message success" *ngIf="successMessage">
+      <span class="material-icons">check_circle</span>
+      {{ successMessage }}
+    </div>
+    <div class="message error" *ngIf="errorMessage">
+      <span class="material-icons">error</span>
+      {{ errorMessage }}
+    </div>
+    <form (ngSubmit)="createOfficer()" #officerForm="ngForm">
+      <div class="form-group">
+        <label for="officer-name">Full Name</label>
+        <input
+          id="officer-name"
+          type="text"
+          name="name"
+          [(ngModel)]="officer.name"
+          placeholder="Enter officer name"
+          required
+        >
+      </div>
+      <div class="form-group">
+        <label for="officer-email">Email Address</label>
+        <input
+          id="officer-email"
+          type="email"
+          name="email"
+          [(ngModel)]="officer.email"
+          placeholder="officer@example.com"
+          required
+          email
+        >
+      </div>
+      <div class="form-group">
+        <label for="officer-password">Temporary Password</label>
+        <input
+          id="officer-password"
+          type="password"
+          name="password"
+          [(ngModel)]="officer.password"
+          placeholder="Minimum 6 characters"
+          required
+          minlength="6"
+        >
+        <small class="field-hint">Password must contain at least 6 characters.</small>
+      </div>
+      <div class="form-group">
+        <label for="officer-department">Department</label>
+        <select
+          id="officer-department"
+          name="department"
+          [(ngModel)]="officer.department"
+          required
+        >
+          <option value="" disabled>Select department</option>
+          <option *ngFor="let department of departments" [value]="department">
+            {{ department }}
+          </option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button
+          type="submit"
+          [disabled]="loading || officerForm.invalid"
+        >
+          <span class="material-icons">
+            {{ loading ? 'hourglass_top' : 'person_add' }}
+          </span>
+          {{ loading ? 'Creating...' : 'Create Officer Account' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

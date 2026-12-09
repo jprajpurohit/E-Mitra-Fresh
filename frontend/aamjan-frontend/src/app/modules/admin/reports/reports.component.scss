@@ -1,0 +1,156 @@
+/* =========================================
+   RESPONSIVE DESIGN - ADMIN REPORTS
+========================================= */
+.page-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.header-section,
+.monthly-report-card,
+.table-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.header-content,
+.title-group,
+.monthly-report-info,
+.monthly-report-actions {
+  min-width: 0;
+}
+.title-group h1,
+.title-group p,
+.monthly-report-info h2,
+.monthly-report-info p {
+  overflow-wrap: anywhere;
+}
+.search-box {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.table-card {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.civic-table {
+  min-width: 720px;
+}
+.monthly-report-actions input {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  .page-wrapper {
+    padding: 22px;
+  }
+  .header-section .header-content {
+    padding: 20px;
+    align-items: flex-start;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .monthly-report-card {
+    padding: 20px;
+    align-items: flex-start;
+  }
+  .monthly-report-actions {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .page-wrapper {
+    padding: 13px;
+  }
+  .header-section {
+    margin-bottom: 18px;
+  }
+  .header-section .header-content {
+    padding: 17px 14px;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .header-section .title-group h1 {
+    font-size: 1.35rem;
+    line-height: 1.4;
+    gap: 7px;
+  }
+  .header-section .title-group p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+  }
+  .search-box {
+    width: 100%;
+    padding: 10px 13px;
+  }
+  .monthly-report-card {
+    padding: 17px 14px;
+    margin-bottom: 18px;
+    gap: 16px;
+  }
+  .monthly-report-info {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .monthly-report-info > mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .monthly-report-info h2 {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .monthly-report-info p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .monthly-report-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .monthly-report-actions input {
+    width: 100%;
+    min-height: 43px;
+  }
+  .monthly-download-button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .table-card {
+    border-radius: 9px;
+  }
+  .civic-table th.mat-header-cell,
+  .civic-table td.mat-cell {
+    padding: 13px 14px;
+    font-size: 0.85rem;
+  }
+  .btn-generate {
+    white-space: nowrap;
+  }
+  .no-data {
+    padding: 35px !important;
+  }
+}
+@media (max-width: 360px) {
+  .page-wrapper {
+    padding: 9px;
+  }
+  .header-section .header-content {
+    padding: 14px 11px;
+  }
+  .header-section .title-group h1 {
+    font-size: 1.2rem;
+  }
+  .monthly-report-card {
+    padding: 14px 11px;
+  }
+  .monthly-report-info h2 {
+    font-size: 0.92rem;
+  }
+  .monthly-report-info p {
+    font-size: 0.78rem;
+  }
+}

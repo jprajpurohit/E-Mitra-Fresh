@@ -1,0 +1,65 @@
+﻿<div class="details-container">
+  <div class="page-header">
+    <button class="back-btn" (click)="goToComplaints()">← Back to My Complaints</button>
+    <h2>Grievance Details</h2>
+    <p>View your complaint information and current progress.</p>
+  </div>
+  <div *ngIf="loading" class="message-card">
+    Loading grievance details...
+  </div>
+  <div *ngIf="!loading && errorMessage" class="message-card error">
+    {{ errorMessage }}
+    <button (click)="goToComplaints()">Return to My Complaints</button>
+  </div>
+  <ng-container *ngIf="!loading && grievance">
+    <section class="details-card">
+      <div class="card-heading">
+        <div>
+          <span class="label">Grievance ID</span>
+          <h3>#{{ grievance.id }}</h3>
+        </div>
+        <span class="status" [ngClass]="getStatusClass(grievance.status)">
+          {{ grievance.status.replace('_', ' ') }}
+        </span>
+      </div>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="label">Complaint Title</span>
+          <strong>{{ grievance.title }}</strong>
+        </div>
+        <div class="detail-item">
+          <span class="label">Category</span>
+          <strong>{{ grievance.categoryName || 'Not specified' }}</strong>
+        </div>
+        <div class="detail-item">
+          <span class="label">Priority</span>
+          <strong>{{ grievance.priority }}</strong>
+        </div>
+        <div class="detail-item">
+          <span class="label">Location</span>
+          <strong>{{ grievance.location || 'Not specified' }}</strong>
+        </div>
+        <div class="detail-item full-width">
+          <span class="label">Description</span>
+          <p>{{ grievance.description }}</p>
+        </div>
+        <div class="detail-item full-width" *ngIf="grievance.adminRemark">
+          <span class="label">Admin Remark</span>
+          <p>{{ grievance.adminRemark }}</p>
+        </div>
+        <div class="detail-item full-width" *ngIf="grievance.citizenFeedback">
+          <span class="label">Citizen Feedback</span>
+          <p>{{ grievance.citizenFeedback }}</p>
+        </div>
+      </div>
+    </section>
+    <section class="tracking-card">
+      <h3>Complaint Status</h3>
+      <p>Your complaint's latest recorded status is:</p>
+      <div class="current-status">{{ grievance.status.replace('_', ' ') }}</div>
+      <p class="tracking-note">
+        Status updates will appear here when your complaint is processed.
+      </p>
+    </section>
+  </ng-container>
+</div>

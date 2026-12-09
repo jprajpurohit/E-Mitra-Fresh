@@ -1,0 +1,63 @@
+﻿.app-container {
+  min-height: 100vh;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+.main-content-wrapper {
+  margin-top: 70px;
+  margin-left: 260px;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.main-content-wrapper.full-width {
+  margin-left: 0;
+}
+.content-body {
+  padding: 28px;
+  flex: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1050;
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 1024px) {
+  .content-body {
+    padding: 22px;
+  }
+}
+@media (max-width: 767px) {
+  .main-content-wrapper {
+    margin-left: 0;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+    width: 100%;
+  }
+  .content-body {
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .content-body {
+    padding: 12px;
+  }
+}

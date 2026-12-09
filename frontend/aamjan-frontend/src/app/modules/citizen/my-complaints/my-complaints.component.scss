@@ -1,0 +1,339 @@
+// frontend/aamjan-frontend/src/app/modules/citizen/my-complaints/my-complaints.component.scss
+$primary-dark: #003366;
+$primary-blue: #00509e;
+$bg-gradient: radial-gradient(at top left, rgba(200, 220, 255, 0.3), transparent 70%), 
+              radial-gradient(at bottom right, rgba(200, 220, 255, 0.3), transparent 70%),
+              #f8f8f8;
+
+.page-wrapper {
+  background: $bg-gradient;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-left: 5px solid $primary-blue;
+  padding-left: 20px;
+
+  h1 {
+    color: $primary-dark;
+    margin: 0;
+    font-weight: 700;
+  }
+  p { margin: 5px 0 0 0; color: #666; }
+
+  .new-complaint-btn {
+    background-color: $primary-blue;
+    color: white;
+    i { margin-right: 8px; }
+  }
+}
+
+.filter-toolbar {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+
+  .filter-label {
+    font-weight: 600;
+    color: $primary-dark;
+  }
+}
+
+.complaints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+.civic-card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+}
+
+.card-stripe {
+  height: 4px;
+  background: linear-gradient(to right, #FF9933 33.3%, white 33.3%, white 66.6%, #138808 66.6%);
+  width: 100%;
+}
+
+.card-content-wrapper {
+  padding: 20px 20px 0 20px;
+  flex-grow: 1;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+
+  .category-badge {
+    color: $primary-blue;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .date-text { color: #999; }
+}
+
+.card-title {
+  color: $primary-dark;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 15px;
+  margin-bottom: 15px;
+
+  .location-row {
+    display: flex;
+    align-items: center;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    i { font-size: 18px; margin-right: 6px; color: #888; }
+  }
+
+  .status-chips {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-pending { background: #fff3e0; color: #ef6c00; }
+.status-in_progress { background: #e3f2fd; color: #1976d2; }
+.status-resolved { background: #e8f5e9; color: #2e7d32; }
+.status-rejected { background: #ffebee; color: #c62828; }
+
+.priority-high, .priority-urgent { color: #d32f2f; border: 1px solid #ffcdd2; }
+.priority-medium { color: #f57c00; border: 1px solid #ffe0b2; }
+.priority-low { color: #1976d2; border: 1px solid #bbdefb; }
+
+.card-actions {
+  padding: 10px 15px;
+  background: #fcfcfc;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  
+  .track-btn { color: #666; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  color: #666;
+
+  .empty-icon {
+    font-size: 60px;
+    color: #ddd;
+    margin-bottom: 10px;
+  }
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px;
+  color: #666;
+  gap: 15px;
+}
+
+.rejection-box {
+  margin-top: 12px;
+  padding: 10px;
+  border-left: 4px solid #e53935;
+  background: #fff5f5;
+  font-size: 14px;
+}
+/* =========================================
+   RESPONSIVE DESIGN - MY COMPLAINTS
+========================================= */
+.page-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.complaints-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.civic-card,
+.card-content-wrapper {
+  min-width: 0;
+}
+.card-title,
+.card-desc,
+.location-row,
+.rejection-box {
+  overflow-wrap: anywhere;
+}
+.custom-toggles {
+  max-width: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+}
+.custom-toggles mat-button-toggle {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 22px 16px;
+  }
+  .dashboard-header {
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding-left: 14px;
+    h1 {
+      font-size: 1.6rem;
+    }
+    .new-complaint-btn {
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+  .filter-toolbar {
+    padding: 14px;
+    gap: 10px;
+    margin-bottom: 22px;
+    .filter-label {
+      width: 100%;
+    }
+  }
+  .custom-toggles {
+    width: 100%;
+  }
+  .complaints-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .civic-card:hover {
+    transform: none;
+  }
+  .empty-state {
+    padding: 40px 18px;
+  }
+  .loading-state {
+    padding: 40px 18px;
+  }
+}
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 16px 10px;
+  }
+  .dashboard-header {
+    gap: 14px;
+    padding-left: 12px;
+    h1 {
+      font-size: 1.35rem;
+    }
+    p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+  }
+  .filter-toolbar {
+    padding: 12px;
+    border-radius: 7px;
+  }
+  .custom-toggles {
+    font-size: 0.85rem;
+  }
+  .card-content-wrapper {
+    padding: 16px 14px 0;
+  }
+  .card-header-row {
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+  }
+  .card-title {
+    font-size: 1.08rem;
+  }
+  .card-desc {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
+  .card-meta {
+    padding-top: 12px;
+    .location-row {
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    .status-chips {
+      flex-wrap: wrap;
+    }
+  }
+  .chip {
+    font-size: 0.7rem;
+  }
+  .card-actions {
+    padding: 10px;
+    flex-direction: column;
+    gap: 4px;
+    button {
+      width: 100%;
+      min-height: 42px;
+      margin: 0;
+    }
+  }
+  .rejection-box {
+    margin: 10px;
+    line-height: 1.5;
+  }
+  .empty-state {
+    padding: 32px 12px;
+    .empty-icon {
+      font-size: 48px;
+    }
+  }
+  .loading-state {
+    padding: 32px 12px;
+  }
+}

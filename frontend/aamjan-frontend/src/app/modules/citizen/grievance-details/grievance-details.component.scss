@@ -1,0 +1,243 @@
+﻿.details-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  color: #243047;
+}
+.page-header {
+  margin-bottom: 24px;
+  h2 {
+    margin: 18px 0 6px;
+    font-size: 28px;
+  }
+  p {
+    color: #64748b;
+  }
+}
+.back-btn {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.details-card,
+.tracking-card,
+.message-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  h3 {
+    margin: 5px 0 0;
+  }
+}
+.label {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+}
+.detail-item {
+  strong,
+  p {
+    overflow-wrap: anywhere;
+  }
+  p {
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+.full-width {
+  grid-column: 1 / -1;
+}
+.status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 12px;
+  font-weight: 700;
+}
+.status.approved,
+.status.resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+.status.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.status.in-progress,
+.status.resolution-submitted {
+  background: #fef3c7;
+  color: #92400e;
+}
+.tracking-card {
+  h3 {
+    margin-top: 0;
+  }
+  p {
+    color: #64748b;
+  }
+}
+.current-status {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+.tracking-note {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.error {
+  color: #b91c1c;
+  button {
+    display: block;
+    margin-top: 14px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+  }
+}
+@media (max-width: 600px) {
+  .details-container {
+    padding: 14px;
+  }
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+  .full-width {
+    grid-column: auto;
+  }
+  .card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+/* =========================================
+   RESPONSIVE REFINEMENTS - GRIEVANCE DETAILS
+========================================= */
+.details-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.details-card,
+.tracking-card,
+.message-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.detail-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+  .details-container {
+    margin: 20px auto;
+    padding: 16px;
+  }
+  .details-card,
+  .tracking-card,
+  .message-card {
+    padding: 20px;
+  }
+  .details-grid {
+    gap: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .details-container {
+    margin: 12px auto;
+    padding: 10px;
+  }
+  .page-header {
+    margin-bottom: 18px;
+    h2 {
+      font-size: 23px;
+      margin-top: 14px;
+    }
+    p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+  .back-btn {
+    padding: 8px 0;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .details-card,
+  .tracking-card,
+  .message-card {
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .card-heading {
+    gap: 12px;
+    padding-bottom: 16px;
+    h3 {
+      font-size: 19px;
+    }
+  }
+  .details-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 18px;
+  }
+  .full-width {
+    grid-column: auto;
+  }
+  .detail-item {
+    strong {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    p {
+      font-size: 14px;
+    }
+  }
+  .current-status {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+  }
+  .tracking-card {
+    h3 {
+      font-size: 18px;
+    }
+    p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+  .error button {
+    width: 100%;
+    min-height: 42px;
+  }
+}

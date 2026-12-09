@@ -1,0 +1,301 @@
+﻿:host {
+  display: block;
+  width: 100%;
+}
+.officer-page {
+  width: 100%;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.officer-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+  box-sizing: border-box;
+}
+.officer-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #edf0f5;
+}
+.header-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 14px;
+}
+.header-icon .material-icons {
+  font-size: 28px;
+}
+.header-content h2 {
+  margin: 0 0 7px;
+  color: #172033;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.header-content p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+.form-group label {
+  color: #263247;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  border: 1px solid #d7deea;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input::placeholder {
+  color: #9aa5b5;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.form-group select {
+  cursor: pointer;
+}
+.field-hint {
+  color: #8994a5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.form-actions {
+  margin-top: 5px;
+  padding-top: 8px;
+}
+.form-actions button {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.form-actions button:hover:not(:disabled) {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+.form-actions button:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+.form-actions button .material-icons {
+  font-size: 20px;
+}
+.message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.message .material-icons {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.message.success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+.message.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+@media (max-width: 600px) {
+  .officer-page {
+    padding: 20px 12px;
+  }
+  .officer-card {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+  .officer-header {
+    gap: 13px;
+    margin-bottom: 24px;
+  }
+  .header-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .header-content h2 {
+    font-size: 19px;
+  }
+  form {
+    gap: 19px;
+  }
+}
+/* =========================================
+   RESPONSIVE DESIGN - ADD OFFICER
+========================================= */
+.officer-page,
+.officer-card {
+  min-width: 0;
+}
+.officer-card {
+  overflow: hidden;
+}
+.officer-header,
+.message,
+.form-group,
+.form-actions {
+  min-width: 0;
+}
+.header-content {
+  min-width: 0;
+}
+.header-content h2,
+.header-content p,
+.message {
+  overflow-wrap: anywhere;
+}
+.form-group input,
+.form-group select {
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  .officer-page {
+    padding: 24px 18px;
+  }
+  .officer-card {
+    max-width: 640px;
+  }
+}
+@media (max-width: 600px) {
+  .officer-page {
+    padding: 16px 10px;
+  }
+  .officer-card {
+    padding: 20px 15px;
+    border-radius: 12px;
+  }
+  .officer-header {
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .header-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+  .header-icon .material-icons {
+    font-size: 23px;
+  }
+  .header-content h2 {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .header-content p {
+    font-size: 13px;
+  }
+  form {
+    gap: 17px;
+  }
+  .form-group {
+    gap: 7px;
+  }
+  .form-group input,
+  .form-group select {
+    min-height: 46px;
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+  .form-actions button {
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .message {
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .officer-page {
+    padding: 12px 7px;
+  }
+  .officer-card {
+    padding: 17px 12px;
+  }
+  .officer-header {
+    gap: 9px;
+  }
+  .header-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .header-content h2 {
+    font-size: 16px;
+  }
+  .header-content p {
+    font-size: 12px;
+  }
+  .form-actions button {
+    gap: 7px;
+    padding: 11px 8px;
+    font-size: 13px;
+  }
+}

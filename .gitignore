@@ -20,3 +20,7 @@ Thumbs.db
 # ===== Env files =====
 .env
 application.properties
+
+# Local backup files
+*.bak
+*.bak[0-9]*

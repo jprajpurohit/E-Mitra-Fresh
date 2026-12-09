@@ -1,123 +1,114 @@
-# CivicPulse – Citizen Grievance Redressal System
-
-CivicPulse is a full-stack web application designed to streamline citizen grievance registration, tracking, and resolution.  
-It provides role-based access for **Citizens**, **Officers**, and **Admins**, ensuring transparency, accountability, and efficient grievance management.
-
----
-
+﻿# Aamjan – Citizen Grievance Redressal System
+Aamjan is a full-stack citizen grievance redressal application designed to streamline grievance registration, tracking, officer assignment, and resolution.
+The application provides role-based access for Citizens, Officers, and Admins.
 ## Tech Stack
-
-|      Frontend      |      Backend      |      Other Tools      |
-|:-------------------|:------------------|:----------------------|
-| <ul><li>Angular</li><li>TypeScript</li><li>HTML, SCSS</li></ul>|<ul><li>Spring Boot</li><li>Spring Security (JWT Authentication)</li><li>JPA / Hibernate</li><li>MySQL</li></ul>|<ul><li>Maven</li><li>Git & GitHub</li><li>PostMan</li></ul>|
-
----
-
+| Layer | Technologies |
+|---|---|
+| Frontend | Angular, TypeScript, HTML, SCSS |
+| Backend | Java 17, Spring Boot 3.3.2 |
+| Security | Spring Security, JWT |
+| Database | PostgreSQL |
+| ORM | Spring Data JPA, Hibernate |
+| Build Tools | Maven, npm |
+| Other Tools | Git, GitHub, Postman |
 ## Project Structure
-
-civicPulse/<br>
-├── backend/   (Spring Boot backend)<br>
-├── frontend/  (Angular frontend)<br>
-├── docker-compose.yml<br>
-├── README.md<br>
-├── .gitignore<br>
-
-
----
-
-## Prerequisites
-
-Check the following installed on the system:
-
-- Java 17 or above
-- Node.js (LTS recommended)
-- Angular CLI
-- MySQL
-- Maven
-- Git
-
----
-
-## Backend Setup (Spring Boot)
-
-### 1️⃣ Configure Database
-
-- Create a MySQL database:
-
-```sql
-CREATE DATABASE civicpulse;
+```text
+E-Mitra-Fresh/
+├── backend/
+│   ├── src/
+│   └── pom.xml
+├── frontend/
+│   └── aamjan-frontend/
+├── docker-compose.yml
+├── .gitignore
+└── README.md
 ```
-- Update database credentials in:
-backend/src/main/resources/application.properties
-
-### 2️⃣ Run Backend
-
-From the project root:
-```bash
+## Prerequisites
+- Java 17 or later
+- Maven
+- Node.js and npm
+- Angular CLI (optional; npm scripts are provided)
+- PostgreSQL
+- Git
+## Database Setup
+1. Install and start PostgreSQL.
+2. Create the database:
+```sql
+CREATE DATABASE aamjan;
+```
+3. Configure the database password using the `DB_PASSWORD` environment variable.
+For Windows PowerShell, in the terminal where you will run the backend:
+```powershell
+$env:DB_PASSWORD = "your_postgresql_password"
+```
+The backend database configuration is in:
+`backend/src/main/resources/application.properties`
+Default database URL:
+`jdbc:postgresql://localhost:5432/aamjan`
+Database username:
+`postgres`
+## Backend Setup
+Open PowerShell in the project root:
+```powershell
 cd backend
 mvn clean install
 mvn spring-boot:run
 ```
-Backend will start at:  http://localhost:8080
-
-## Frontend Setup (Angular)
-
-### 1️⃣ Install Dependencies
-```bash
-cd frontend/civicpulse-frontend
+Backend URL:
+`http://localhost:8080`
+Make sure `DB_PASSWORD` is configured in the same terminal before starting the backend.
+## Frontend Setup
+Open another PowerShell terminal:
+```powershell
+cd frontend/aamjan-frontend
 npm install
+npm start
 ```
-## 2️⃣ Configure API URL
-
-Edit: frontend/civicpulse-frontend/src/environments/environment.ts
-
-```bash
-export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:8080/api'
-};
-```
-### 3️⃣ Run Frontend
-
-```bash
-ng serve
-```
-Frontend will be available at: http://localhost:4200
-
-## Authentication & Roles
-
-The application supports role-based access:
-
-- **Citizen** – Register complaints, track status, submit feedback
-- **Officer** – View assigned grievances, update status
-- **Admin** – Manage users, assign officers, view reports
-
-JWT-based authentication is implemented for secure access.
-
-## Some API Endpoints
-
-| Method | Endpoint                    | Description             |
-| ------ | --------------------------- | ----------------------- |
-| POST   | /api/auth/register          | User registration       |
-| POST   | /api/auth/login             | User login              |
-| POST   | /api/grievances             | Submit grievance        |
-| GET    | /api/grievances             | View grievances         |
-| PUT    | /api/grievances/{id}/status | Update grievance status |
-
-
+Frontend URL:
+`http://localhost:4200`
+The API URL is configured in:
+`frontend/aamjan-frontend/src/environments/environment.ts`
+Default API URL:
+`http://localhost:8080/api`
+## User Roles
+- **Citizen:** Register grievances, track their status, and submit feedback.
+- **Officer:** View assigned grievances and update their progress.
+- **Admin:** Manage users, assign officers, and review reports.
 ## Key Features
-
-- Secure authentication using JWT
-- Role-based dashboards
-- Grievance lifecycle tracking
+- JWT-based authentication
+- Role-based access control
+- Citizen grievance registration and tracking
 - Officer assignment workflow
+- Grievance status management
+- Resolution proof submission
 - Feedback system
-- Clean, modular architecture
-
+- Admin dashboards and reports
+## API Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | User registration |
+| POST | `/api/auth/login` | User login |
+| POST | `/api/grievances` | Submit a grievance |
+| GET | `/api/grievances` | Retrieve grievances |
+| PUT | `/api/grievances/{id}/status` | Update grievance status |
+## Build and Test
+Backend tests:
+```powershell
+cd backend
+mvn test
+```
+Frontend production build:
+```powershell
+cd frontend/aamjan-frontend
+npm run build
+```
 ## Author
+Poorvi Naveen
 
-Poorvi Naveen\
-poorvinaveen31@gmail.com\
-Full Stack Developer\
-Infosys Springboard Virtual Internship Intern\
-CivicPulse Project
+poorvinaveen31@gmail.com
+
+Full Stack Developer
+
+Infosys Springboard Virtual Internship Intern
+
+Aamjan Project
