@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+﻿import { Component, OnInit } from '@angular/core';
+import { environment } from '../../../../../environments/environment';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { MatTableModule } from '@angular/material/table';
@@ -69,7 +70,7 @@ export class ReportsComponent implements OnInit {
     }
     this.monthlyReportLoading = true;
     this.http.get(
-      `http://localhost:8080/api/reports/monthly?month=${encodeURIComponent(this.selectedMonth)}`,
+      `${environment.apiUrl}/reports/monthly?month=${encodeURIComponent(this.selectedMonth)}`,
       { responseType: 'blob', observe: 'response' }
     ).subscribe({
       next: (response) => {
@@ -109,3 +110,4 @@ export class ReportsComponent implements OnInit {
     );
   }
 }
+

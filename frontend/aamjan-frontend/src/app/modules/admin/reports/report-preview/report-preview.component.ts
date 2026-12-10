@@ -1,4 +1,5 @@
-// frontend/aamjan-frontend/src/app/modules/admin/reports/report-preview/report-preview.component.ts
+﻿
+import { environment } from '../../../../../environments/environment';// frontend/aamjan-frontend/src/app/modules/admin/reports/report-preview/report-preview.component.ts
 import { Component, Inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
@@ -29,7 +30,7 @@ export class ReportPreviewComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.http.get(`http://localhost:8080/api/reports/preview/${this.grievanceId}`)
+    this.http.get(`${environment.apiUrl}/reports/preview/${this.grievanceId}`)
       .subscribe({
         next: (data) => {
           this.reportData = data;
@@ -41,7 +42,7 @@ export class ReportPreviewComponent implements OnInit {
 
   downloadPdf() {
     this.loading = true;
-    this.http.get(`http://localhost:8080/api/reports/download/${this.grievanceId}`, {
+    this.http.get(`${environment.apiUrl}/reports/download/${this.grievanceId}`, {
       responseType: 'blob',
       observe: 'response'
     }).subscribe({

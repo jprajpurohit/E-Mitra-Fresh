@@ -1,4 +1,5 @@
-// frontend/aamjan-frontend/src/app/modules/admin/dashboard/dashboard.component.ts
+﻿
+import { environment } from '../../../../environments/environment';// frontend/aamjan-frontend/src/app/modules/admin/dashboard/dashboard.component.ts
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
@@ -113,7 +114,7 @@ export class DashboardComponent implements OnInit{
   }
 
   loadChartData() {
-    this.http.get<any>('http://localhost:8080/api/admin/dashboard/stats').subscribe(stats => {
+    this.http.get<any>(`${environment.apiUrl}/admin/dashboard/stats`).subscribe(stats => {
       
       this.pieData = stats.categoryDistribution;
       this.barData = stats.slaPerformance;
@@ -136,3 +137,6 @@ export class DashboardComponent implements OnInit{
     this.authService.logout();
   }
 }
+
+
+

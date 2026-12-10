@@ -1,4 +1,5 @@
-// frontend/aamjan-frontend/src/app/core/services/feedback.service.ts
+﻿
+import { environment } from '../../../environments/environment';// frontend/aamjan-frontend/src/app/core/services/feedback.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -8,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class FeedbackService {
 
-  private baseUrl = 'http://localhost:8080/api/feedback';
+  private baseUrl = `${environment.apiUrl}/feedback`;
 
   constructor(private http: HttpClient) {}
 
@@ -27,3 +28,4 @@ export class FeedbackService {
     return this.http.get(`${this.baseUrl}/grievance/${grievanceId}`);
   }
 }
+

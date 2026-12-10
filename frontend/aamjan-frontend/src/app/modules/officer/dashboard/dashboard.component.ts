@@ -1,4 +1,5 @@
-// frontend/aamjan-frontend/src/app/modules/officer/dashboard/dashboard.component.ts
+﻿
+import { environment } from '../../../../environments/environment';// frontend/aamjan-frontend/src/app/modules/officer/dashboard/dashboard.component.ts
 import { Component, OnInit } from '@angular/core';
 import { OfficerAssignmentService } from '../../../core/services/officer-assignment.service';
 import { AuthService } from '../../auth/auth.service';
@@ -74,7 +75,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadChartData(officerId: number) {
-    this.http.get<any>(`http://localhost:8080/api/assignments/officer/${officerId}/stats`)
+    this.http.get<any>(`${environment.apiUrl}/assignments/officer/${officerId}/stats`)
       .subscribe({
         next: (data) => {
           console.log('Stats Data Received:', data);
